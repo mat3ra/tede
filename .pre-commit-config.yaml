@@ -13,7 +13,7 @@ repos:
     hooks:
       - id: lint-staged
         name: lint-staged
-        language: node
+        language: system
         entry: npx lint-staged
         verbose: true # to see familiar lint-staged output
         pass_filenames: false # lint-staged has its own glob expression
