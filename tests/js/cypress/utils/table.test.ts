@@ -133,32 +133,32 @@ describe("parseValue REGEXES", () => {
     });
 
     describe("DATE_AGO_REGEX", () => {
+        // A fixed clock, so that the results do not depend on when the tests run.
+        // The previous month has no 31st day, so the last day of that month is expected.
+        const now = new Date(2026, 11, 31, 12);
+        const originalDateNow = Date.now;
+
+        before(() => {
+            Date.now = () => now.getTime();
+        });
+
+        after(() => {
+            Date.now = originalDateNow;
+        });
+
         it("parses date ago with days", () => {
             const result = parseValue<string>("$DATE_AGO{5/days}");
-            expect(result).to.be.a("string");
-            const expectedDate = new Date();
-            expectedDate.setDate(expectedDate.getDate() - 5);
-            // Allow some tolerance for test execution time
-            const resultDate = new Date(result);
-            expect(resultDate.getTime()).to.be.closeTo(expectedDate.getTime(), 1000);
+            expect(result).to.equal(new Date(2026, 11, 26, 12).toISOString());
         });
 
         it("parses date ago with hours", () => {
             const result = parseValue<string>("$DATE_AGO{2/hours}");
-            expect(result).to.be.a("string");
-            const expectedDate = new Date();
-            expectedDate.setHours(expectedDate.getHours() - 2);
-            const resultDate = new Date(result);
-            expect(resultDate.getTime()).to.be.closeTo(expectedDate.getTime(), 1000);
+            expect(result).to.equal(new Date(2026, 11, 31, 10).toISOString());
         });
 
         it("parses date ago with months", () => {
             const result = parseValue<string>("$DATE_AGO{1/months}");
-            expect(result).to.be.a("string");
-            const expectedDate = new Date();
-            expectedDate.setMonth(expectedDate.getMonth() - 1);
-            const resultDate = new Date(result);
-            expect(resultDate.getTime()).to.be.closeTo(expectedDate.getTime(), 1000);
+            expect(result).to.equal(new Date(2026, 10, 30, 12).toISOString());
         });
     });
 
