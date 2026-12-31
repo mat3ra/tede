@@ -13,7 +13,7 @@
     "dependencies": {
         "@badeball/cypress-cucumber-preprocessor": "^22.2.0",
         "@cypress/xpath": "^2.0.3",
-        "@mat3ra/esse": "https://github.com/mat3ra/esse/releases/download/wip-121a66a/esse.tgz",
+        "@mat3ra/esse": "https://github.com/mat3ra/esse/releases/download/wip-7c903f2/esse.tgz",
         "@mat3ra/utils": "https://github.com/mat3ra/utils/releases/download/wip-1231e3d/utils.tgz",
         "@mat3ra/tsconfig": "2024.6.3-0",
         "@types/lodash": "^4.14.202",
@@ -68,13 +68,16 @@
         "prepare": "node bootstrap.js",
         "prettier": "prettier --check src/js tests/js",
         "test": "nyc --reporter=text mocha --recursive --bail tests/js",
-        "transpile": "tsc"
+        "transpile": "tsc",
+        "prepublishOnly": "npm run transpile"
     },
     "engines": {
         "node": ">=20.0.0"
     },
     "lint-staged": {
-        "*.{js,ts,tsx!dist/**/*}": "eslint --cache --fix",
-        "*.{js,ts,tsx,css!dist/**/*}": "prettier --write"
+        "{src,tests}/js/**/*.{js,ts,tsx}": [
+            "eslint --cache --fix",
+            "prettier --write"
+        ]
     }
 }
