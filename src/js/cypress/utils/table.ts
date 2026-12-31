@@ -34,18 +34,19 @@ function evalExpression(str: string) {
         const seed = new Date().getTime().toString() + Math.random().toString(36);
         const rand = random.create(seed);
         const alphabet = "abcdefghijklmnopqrstuvwxyz";
+        const alphanumeric = `${alphabet}0123456789`;
         const randomLetter = alphabet[Math.floor(rand.random() * alphabet.length)];
         // !!!IMPORTANT Random letter is required in generated string because of
         // issue https://exabyte.atlassian.net/browse/SOF-1719
         // Generated string is used for username generation. In case of random string contains only numbers
         // slug for default issue will be inappropriate (e.g., "user-1232" has "user" slug).
-        return (
-            randomLetter +
-            rand
-                .random()
-                .toString(36)
-                .substring(2, 2 + parseInt(str, 10) - 1)
-        );
+        let result = randomLetter;
+        // Each character is picked separately: a single random number converted with toString(36) has
+        // only about 11 characters, sometimes fewer, so the string could be shorter than requested.
+        while (result.length < parseInt(str, 10)) {
+            result += alphanumeric[Math.floor(rand.random() * alphanumeric.length)];
+        }
+        return result;
     }
     if (str.indexOf("!") === 0) {
         // ! – use the string as it is

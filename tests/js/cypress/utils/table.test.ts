@@ -321,6 +321,11 @@ describe("parseValue REGEXES", () => {
             expect(result).to.match(/[a-z]/);
         });
 
+        it("keeps the requested length for long random strings", () => {
+            const result = parseValue<string>("${50}");
+            expect(result).to.match(/^[a-z][a-z0-9]{49}$/);
+        });
+
         it("parses literal string with exclamation mark", () => {
             const result = parseValue<string>("${!literal}");
             expect(result).to.equal("literal");

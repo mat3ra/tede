@@ -22,7 +22,7 @@
         "@babel/runtime-corejs3": "^7.29.7",
         "@badeball/cypress-cucumber-preprocessor": "^22.2.0",
         "@cypress/xpath": "^2.0.3",
-        "@mat3ra/esse": "https://github.com/mat3ra/esse/releases/download/wip-dc7acf8/esse.tgz",
+        "@mat3ra/esse": "https://github.com/mat3ra/esse/releases/download/wip-a8505f9/esse.tgz",
         "@mat3ra/utils": "https://github.com/mat3ra/utils/releases/download/wip-1231e3d/utils.tgz",
         "@mat3ra/tsconfig": "2024.6.3-0",
         "@types/lodash": "^4.14.202",
